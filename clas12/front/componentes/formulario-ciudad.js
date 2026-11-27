@@ -4,7 +4,7 @@ class FormularioCiudad extends HTMLElement {
     this.attachShadow({ mode: "open" });
   }
 
-  /*connectedCallback() {
+  connectedCallback() {
     this.render();
 
     this.dialog = this.shadowRoot.querySelector("dialog");
@@ -17,7 +17,7 @@ class FormularioCiudad extends HTMLElement {
       this.close();
     });
     this.form.addEventListener("submit", (event) => this.saveCity(event));
-  }*/
+  }
 
   open(city = null) {
     this.cityId = city?.id ?? null;
