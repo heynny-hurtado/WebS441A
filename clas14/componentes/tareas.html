@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow — Tareas y Próximas Entregas</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/sidebar1.css">
+    <link rel="stylesheet" href="../CSS/tareas.css">
+</head>
+
+<body>
+    <main class="wireframe-shell">
+
+        <aside class="wireframe-sidebar" aria-label="Barra lateral">
+
+            <div class="sidebar-brand">
+                <img src="../IMG/logotipo.jpeg" alt="Logo de StudentFlow" class="sidebar-brand-logo">
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../index.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📖</span>
+                    <span>Materias</span>
+                </a>
+
+                <a href="./tareas.html" class="sidebar-nav-link is-active">
+                    <span class="sidebar-nav-icon">🗒️</span>
+                    <span>Tareas</span>
+                </a>
+
+                <a href="./calendario.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🗓️</span>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⏱️</span>
+                    <span>Pomodoro</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Estadísticas</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⚙️</span>
+                    <span>Ajustes</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="panic-mode-row">
+                    <label for="panic-mode-toggle" class="panic-mode-label">
+                        <span class="panic-mode-icon" aria-hidden="true">⚡</span>
+                        <span>Modo Pánico</span>
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="panic-mode-toggle" aria-label="Activar Modo Pánico">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="sidebar-tip-card">
+                    <span class="sidebar-tip-icon" aria-hidden="true">💡</span>
+                    <p>Organiza tus tareas, asigna prioridad y cumple a tiempo tus entregas.</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="wireframe-main">
+
+            <header class="wireframe-header">
+                <div class="topbar-left">
+                    <button type="button" class="topbar-menu-btn" id="btn-toggle-sidebar" aria-label="Alternar menú">
+                        ☰
+                    </button>
+                    <div class="topbar-search">
+                        <span class="topbar-search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="buscar-tarea-top" placeholder="Buscar tareas..." aria-label="Buscar tareas">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="topbar-notif-btn" id="btn-notifications" aria-label="Notificaciones">
+                        🔔
+                    </button>
+                    <div class="topbar-user">
+                        <span class="topbar-user-avatar" aria-hidden="true">E</span>
+                        <span class="topbar-user-name">Estudiante</span>
+                        <span class="topbar-user-chevron" aria-hidden="true">⌄</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="wireframe-content">
+                <section class="tareas-section">
+
+                    <div class="tareas-card tareas-form-card">
+                        <div class="tareas-card-header">
+                            <span class="tareas-header-icon" aria-hidden="true">📋</span>
+                            <h1 id="tarea-form-title">Nueva tarea</h1>
+                        </div>
+
+                        <form id="tarea-form" class="tareas-form">
+                            <div class="tareas-form-grid">
+                                <label class="tarea-field">
+                                    <span>Título de la tarea *</span>
+                                    <input
+                                        type="text"
+                                        id="tarea-titulo"
+                                        name="titulo"
+                                        placeholder="Ej: Ensayo sobre IA"
+                                        required
+                                    />
+                                </label>
+
+                                <label class="tarea-field">
+                                    <span>Materia *</span>
+                                    <select id="tarea-materia" name="materiaId" required>
+                                        <option value="">Selecciona materia</option>
+                                    </select>
+                                </label>
+
+                                <label class="tarea-field">
+                                    <span>Fecha de entrega *</span>
+                                    <input
+                                        type="date"
+                                        id="tarea-fecha"
+                                        name="fechaEntrega"
+                                        required
+                                    />
+                                </label>
+
+                                <label class="tarea-field">
+                                    <span>Prioridad</span>
+                                    <select id="tarea-prioridad" name="prioridad">
+                                        <option value="Alta">🔴 Alta</option>
+                                        <option value="Media" selected>🟡 Media</option>
+                                        <option value="Baja">🟢 Baja</option>
+                                    </select>
+                                </label>
+
+                                <label class="tarea-field">
+                                    <span>Carga estimada</span>
+                                    <div class="tarea-hours-wrap">
+                                        <input
+                                            type="number"
+                                            id="tarea-horas"
+                                            name="cargaHoras"
+                                            min="0.5"
+                                            step="0.5"
+                                            placeholder="Ej: 2"
+                                        />
+                                        <span>horas</span>
+                                    </div>
+                                </label>
+
+                                <label class="tarea-field">
+                                    <span>Estado</span>
+                                    <select id="tarea-estado" name="estado">
+                                        <option value="Pendiente">⚪ Pendiente</option>
+                                        <option value="En progreso">🔵 En progreso</option>
+                                        <option value="Completada">🟢 Completada</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <div class="tareas-form-actions">
+                                <button type="button" class="tarea-btn-secondary" id="btn-limpiar-tarea">
+                                    Limpiar
+                                </button>
+                                <button type="submit" class="tarea-btn-primary" id="btn-guardar-tarea">
+                                    Agregar tarea
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tareas-two-col">
+
+                        <div class="tareas-card">
+                            <div class="tareas-card-toolbar">
+                                <div class="tareas-card-title-group">
+                                    <span class="tareas-header-icon" aria-hidden="true">☰</span>
+                                    <h2>Tareas pendientes</h2>
+                                    <span class="tareas-badge-count" id="contador-pendientes">0</span>
+                                </div>
+
+                                <div class="tareas-filter-wrap">
+                                    <button type="button" class="tarea-btn-filter" id="btn-toggle-filtros">
+                                        <span>▽</span> Filtrar
+                                    </button>
+                                    <div class="tareas-filter-popover" id="panel-filtros" hidden>
+                                        <label class="tarea-filter-item">
+                                            <span>Estado</span>
+                                            <select id="filtro-estado">
+                                                <option value="activas">Pendientes y en progreso</option>
+                                                <option value="todas">Todas</option>
+                                                <option value="Pendiente">Pendiente</option>
+                                                <option value="En progreso">En progreso</option>
+                                                <option value="Completada">Completada</option>
+                                            </select>
+                                        </label>
+                                        <label class="tarea-filter-item">
+                                            <span>Prioridad</span>
+                                            <select id="filtro-prioridad">
+                                                <option value="todas">Todas</option>
+                                                <option value="Alta">Alta</option>
+                                                <option value="Media">Media</option>
+                                                <option value="Baja">Baja</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tareas-table-wrap">
+                                <table class="tareas-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-check" aria-label="Completar"></th>
+                                            <th>Tarea</th>
+                                            <th>Materia</th>
+                                            <th>Fecha</th>
+                                            <th>Prioridad</th>
+                                            <th class="col-actions">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tareas-pendientes-tbody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="tareas-pagination-bar">
+                                <div class="tareas-page-size">
+                                    <span>Mostrar</span>
+                                    <select id="tareas-page-size" aria-label="Tareas por página">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                    </select>
+                                    <span>por página</span>
+                                </div>
+
+                                <div class="tareas-page-controls" id="tareas-paginacion"></div>
+                            </div>
+                        </div>
+
+                        <div class="tareas-card">
+                            <div class="tareas-card-toolbar">
+                                <div class="tareas-card-title-group">
+                                    <span class="tareas-header-icon" aria-hidden="true">🗓️</span>
+                                    <h2>Próximas entregas</h2>
+                                    <span class="tareas-badge-count purple" id="contador-proximas">0</span>
+                                </div>
+                            </div>
+
+                            <div class="tareas-table-wrap">
+                                <table class="tareas-table proximas-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tarea</th>
+                                            <th>Materia</th>
+                                            <th>Entrega</th>
+                                            <th class="col-days">Días</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="proximas-entregas-tbody"></tbody>
+                                </table>
+                            </div>
+
+                            <div class="proximas-footer">
+                                <button type="button" class="link-ver-todas" id="btn-ver-todas-entregas">
+                                    Ver todas las entregas &gt;
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="tareas-legends-grid">
+                        <div class="legend-box">
+                            <h3>Leyenda de prioridades</h3>
+                            <div class="legend-items-row">
+                                <span><i class="dot red"></i> <strong>Alta:</strong> requiere atención inmediata</span>
+                                <span><i class="dot yellow"></i> <strong>Media:</strong> atención próxima</span>
+                                <span><i class="dot green"></i> <strong>Baja:</strong> puede esperar</span>
+                            </div>
+                        </div>
+
+                        <div class="legend-box">
+                            <h3><span class="info-circle">i</span> Estados posibles:</h3>
+                            <div class="legend-items-row">
+                                <span><i class="dot gray"></i> Pendiente</span>
+                                <span><i class="dot blue"></i> En progreso</span>
+                                <span><i class="dot green"></i> Completada</span>
+                            </div>
+                        </div>
+
+                        <div class="legend-box">
+                            <h3><span class="clock-icon">🕒</span> Carga estimada:</h3>
+                            <p>Tiempo aproximado necesario para completar la tarea.</p>
+                        </div>
+                    </div>
+
+                </section>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="../js/tareas.js"></script>
+</body>
+
+</html>

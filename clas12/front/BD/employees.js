@@ -21,7 +21,7 @@ const employees = [
   ["Finn Camacho", "Support Engineer", "San Francisco", 87500],
   ["Fiona Green", "Chief Operating Officer (COO)", "San Francisco", 850000],
   ["Garrett Winters", "Accountant", "Tokyo", 170750],
-  ["Gavin Cortez", "Team Leader", "San Francisco", 235500], 
+  ["Gavin Cortez", "Team Leader", "San Francisco", 235500],
   ["Gavin Joyce", "Developer", "Edinburgh", 92575],
   ["Gloria Little", "Systems Administrator", "New York", 237500],
   ["Haley Kennedy", "Senior Marketing Designer", "London", 313500],

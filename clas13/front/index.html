@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudades</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <main class="card" aria-labelledby="table-title">
+        <header class="card-header">
+            <h1 id="table-title" class="table-title">Datos de ciudades</h1>
+        </header>
+        <div class="card-body">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <label for="page-size">
+                        Mostrar
+                        <select id="page-size">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        registros
+                    </label>
+                    <button id="add-city-button" class="primary-button" type="button">Adicionar</button>
+                </div>
+            </div>
+            <div class="table-container" role="region" aria-label="Ciudades" tabindex="0">
+                <table>
+                    <colgroup>
+                        <col class="id-column">
+                        <col class="city-column">
+                        <col class="country-column">
+                        <col class="actions-column">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-sort-column="id" aria-sort="none">
+                                <button class="sort-button" type="button" data-sort="id">
+                                    ID
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-column="ciudad" aria-sort="ascending">
+                                <button class="sort-button" type="button" data-sort="ciudad">
+                                    Ciudad
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col" data-sort-column="pais" aria-sort="none">
+                                <button class="sort-button" type="button" data-sort="pais">
+                                    País
+                                    <span class="sort-icon" aria-hidden="true"><span>↑</span><span>↓</span></span>
+                                </button>
+                            </th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                            <td class="empty" colspan="4">Cargando ciudades...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <p id="table-info" aria-live="polite"></p>
+                <nav id="pagination" class="pagination" aria-label="Paginación de ciudades"></nav>
+            </div>
+        </div>
+    </main>
+    <formulario-ciudad id="city-form"></formulario-ciudad>
+    <script src="./componentes/formulario-ciudad.js"></script>
+    <script src="./table.js"></script>
+</body>
+</html>

@@ -1,15 +1,13 @@
+
 const body = document.querySelector("#table-body");
 const addCityButton = document.querySelector("#add-city-button");
 const cityForm = document.querySelector("#city-form");
 const tableInfo = document.querySelector("#table-info");
 const pagination = document.querySelector("#pagination");
 const pageSizeSelect = document.querySelector("#page-size");
-const sortButtons = document.querySelectorAll("button[data-sort]");
 const CITIES_ENDPOINT = "/api/v1/ciudades";
 let pageSize = Number(pageSizeSelect.value);
 let currentPage = 1;
-let sortKey = "ciudad";
-let sortOrder = "asc";
 let currentCities = [];
 
 function showMessage(message) {
@@ -104,13 +102,27 @@ function renderPagination(meta) {
   );
 }
 
+function listenPageSizeSelector() {
+  pageSizeSelect.addEventListener("change", () => {
+    const selectedSize = Number(pageSizeSelect.value);
+
+    if (!Number.isInteger(selectedSize) || selectedSize < 1 || selectedSize > 100) {
+      return;
+    }
+
+    pageSize = selectedSize;
+    currentPage = 1;
+    loadCities(currentPage);
+  });
+}
+
 async function loadCities(page = currentPage) {
   try {
     const query = new URLSearchParams({
       page: String(page),
       limit: String(pageSize),
-      sort: sortKey,
-      order: sortOrder,
+      sort: "ciudad",
+      order: "asc",
     });
     const response = await fetch(`${CITIES_ENDPOINT}?${query}`);
     const payload = await response.json();
@@ -142,13 +154,13 @@ async function loadCities(page = currentPage) {
 }
 
 function listenAddCityButton() {
-  addCityButton.addEventListener("click", () => {
+  /*addCityButton.addEventListener("click", () => {
     cityForm.open();
   });
 
   cityForm.addEventListener("city-saved", () => {
     loadCities();
-  });
+  });*/
 }
 
 async function deleteCity(city, button) {
@@ -224,57 +236,8 @@ function listenPagination() {
   });
 }
 
-function listenPageSizeSelector() {
-  pageSizeSelect.addEventListener("change", () => {
-    const selectedSize = Number(pageSizeSelect.value);
-
-    if (!Number.isInteger(selectedSize) || selectedSize < 1 || selectedSize > 100) {
-      return;
-    }
-
-    pageSize = selectedSize;
-    currentPage = 1;
-    loadCities(currentPage);
-  });
-}
-
-function updateSortIndicators() {
-  sortButtons.forEach((button) => {
-    const header = button.closest("th");
-    const isActive = button.dataset.sort === sortKey;
-
-    header.setAttribute(
-      "aria-sort",
-      isActive
-        ? (sortOrder === "asc" ? "ascending" : "descending")
-        : "none",
-    );
-  });
-}
-
-function listenColumnSorting() {
-  sortButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const selectedKey = button.dataset.sort;
-
-      if (selectedKey === sortKey) {
-        sortOrder = sortOrder === "asc" ? "desc" : "asc";
-      } else {
-        sortKey = selectedKey;
-        sortOrder = "asc";
-      }
-
-      currentPage = 1;
-      updateSortIndicators();
-      loadCities(currentPage);
-    });
-  });
-}
-
 listenAddCityButton();
 listenTableActions();
-listenPagination();
 listenPageSizeSelector();
-listenColumnSorting();
-updateSortIndicators();
+listenPagination();
 loadCities();

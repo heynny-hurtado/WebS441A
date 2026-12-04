@@ -1,0 +1,110 @@
+<section class="materia-list-section">
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/sidebar1.css">
+    <link rel="stylesheet" href="../CSS/materia-list.css">
+
+    <div class="materia-list-section-header">
+        <div class="materia-list-section-copy">
+            <h1>Materias</h1>
+            <p>Organiza tus asignaturas y asignales un color.</p>
+        </div>
+
+        <button type="button" class="materia-list-new-button" id="btn-nueva-materia">
+            + Nueva materia
+        </button>
+    </div>
+
+    <div class="materia-list-card" id="materia-form-card">
+        <div class="materia-list-card-header">
+            <h2 id="materia-form-title">Nueva materia</h2>
+        </div>
+
+        <div class="materia-list-card-body">
+            <form id="materia-form">
+                <div class="materia-list-row">
+
+                    <label class="materia-field">
+                        <span>Nombre de la materia</span>
+                        <input
+                            type="text"
+                            name="nombre"
+                            id="nombre"
+                            placeholder="Ej: Algoritmos"
+                            required
+                        />
+                    </label>
+
+                    <label class="materia-field">
+                        <span>Código</span>
+                        <input
+                            type="text"
+                            name="codigo"
+                            id="codigo"
+                            placeholder="Ej: ALG-101"
+                            required
+                        />
+                    </label>
+
+                    <label class="materia-field">
+                        <span>Color identificador</span>
+                        <div class="materia-color-group">
+                            <input type="color" name="color" id="color" value="#7C3AED" />
+                            <input
+                                type="text"
+                                name="color-texto"
+                                id="color-texto"
+                                value="#7C3AED"
+                                maxlength="7"
+                            />
+                        </div>
+                    </label>
+
+                    <div class="materia-list-actions">
+                        <button type="submit" class="materia-list-save-button" id="btn-guardar-materia">
+                            Guardar
+                        </button>
+                        <button type="button" class="materia-list-cancel-button" id="btn-cancelar-materia">
+                            Cancelar
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="materia-list-card">
+        <div class="materia-list-toolbar">
+            <h2>Listado de materias</h2>
+            <input
+                type="search"
+                id="buscar-materia"
+                class="materia-search-input"
+                placeholder="Buscar materia..."
+                aria-label="Buscar materia"
+            />
+        </div>
+
+        <div class="materia-table-wrap">
+            <table class="materia-table">
+                <thead>
+                    <tr>
+                        <th>Materia</th>
+                        <th>Código</th>
+                        <th>Color</th>
+                        <th class="materia-th-actions">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="materias-tbody"></tbody>
+            </table>
+        </div>
+
+        <div class="materia-context-note">
+            <span class="materia-note-icon" aria-hidden="true">i</span>
+            <p>
+                <strong>Importante:</strong> El color selector se usará en todo el sistema para identificar tareas, bloques de estudio y eventos relacionados con esta materia.
+            </p>
+        </div>
+    </div>
+
+</section>

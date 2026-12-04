@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow — Calendario</title>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/sidebar1.css">
+    <link rel="stylesheet" href="../CSS/calendario.css">
+</head>
+
+<body>
+    <main class="wireframe-shell">
+
+        <aside class="wireframe-sidebar" aria-label="Barra lateral">
+
+            <div class="sidebar-brand">
+                <img src="../IMG/logotipo.jpeg" alt="Logo de StudentFlow" class="sidebar-brand-logo">
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="../index.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📖</span>
+                    <span>Materias</span>
+                </a>
+
+                <a href="./tareas.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🗒️</span>
+                    <span>Tareas</span>
+                </a>
+
+                <a href="./calendario.html" class="sidebar-nav-link is-active">
+                    <span class="sidebar-nav-icon">🗓️</span>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⏱️</span>
+                    <span>Pomodoro</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Estadísticas</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⚙️</span>
+                    <span>Ajustes</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="panic-mode-row">
+                    <label for="panic-mode-toggle" class="panic-mode-label">
+                        <span class="panic-mode-icon" aria-hidden="true">⚡</span>
+                        <span>Modo Pánico</span>
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="panic-mode-toggle" aria-label="Activar Modo Pánico">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="sidebar-tip-card">
+                    <span class="sidebar-tip-icon" aria-hidden="true">🗓️</span>
+                    <p>Visualiza tus clases, entregas y actividades organizadas por fecha para no perder nada importante.</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="wireframe-main">
+
+            <header class="wireframe-header">
+                <div class="topbar-left">
+                    <button type="button" class="topbar-menu-btn" id="btn-toggle-sidebar" aria-label="Alternar menú">
+                        ☰
+                    </button>
+                    <div class="topbar-search">
+                        <span class="topbar-search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="buscar-calendario" placeholder="Buscar eventos, tareas o materias..." aria-label="Buscar eventos, tareas o materias">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="topbar-notif-btn" id="btn-notifications" aria-label="Notificaciones">
+                        🔔
+                    </button>
+                    <div class="topbar-user">
+                        <span class="topbar-user-avatar" aria-hidden="true">E</span>
+                        <span class="topbar-user-name">Estudiante</span>
+                        <span class="topbar-user-chevron" aria-hidden="true">⌄</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="wireframe-content">
+                <section class="calendario-section">
+
+                    <div class="calendario-heading">
+                        <h1>Calendario</h1>
+                        <p>Consulta tus clases, tareas, entregas y actividades organizadas por fecha.</p>
+                    </div>
+
+                    <div class="calendario-layout">
+
+                        <div class="calendario-main-card">
+                            <div class="calendario-toolbar">
+                                <div class="calendario-nav-group">
+                                    <button type="button" class="cal-btn-today" id="btn-cal-hoy">Hoy</button>
+                                    <button type="button" class="cal-btn-icon" id="btn-cal-prev" aria-label="Anterior">&lt;</button>
+                                    <button type="button" class="cal-btn-icon" id="btn-cal-next" aria-label="Siguiente">&gt;</button>
+                                    <span class="cal-current-label" id="cal-titulo-periodo">Mayo 2025</span>
+                                </div>
+
+                                <div class="calendario-actions-group">
+                                    <div class="cal-view-switch" role="group" aria-label="Vista del calendario">
+                                        <button type="button" class="cal-view-btn is-active" data-view="mes">Mes</button>
+                                        <button type="button" class="cal-view-btn" data-view="semana">Semana</button>
+                                        <button type="button" class="cal-view-btn" data-view="dia">Día</button>
+                                    </div>
+
+                                    <div class="cal-filter-wrap">
+                                        <button type="button" class="cal-btn-filter" id="btn-cal-filtrar">
+                                            <span>▽</span> Filtrar
+                                        </button>
+                                        <div class="cal-filter-popover" id="panel-cal-filtros" hidden>
+                                            <label class="cal-filter-item">
+                                                <span>Tipo</span>
+                                                <select id="filtro-cal-tipo">
+                                                    <option value="todos">Todos</option>
+                                                    <option value="clase">Clases</option>
+                                                    <option value="entrega">Entregas</option>
+                                                    <option value="evento">Eventos</option>
+                                                    <option value="examen">Exámenes</option>
+                                                    <option value="recordatorio">Recordatorios</option>
+                                                </select>
+                                            </label>
+                                            <label class="cal-filter-item">
+                                                <span>Materia</span>
+                                                <select id="filtro-cal-materia">
+                                                    <option value="todas">Todas</option>
+                                                </select>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cal-grid-wrapper" id="calendario-grid-container"></div>
+
+                            <div class="cal-bottom-legend">
+                                <span><i class="cal-dot blue"></i> Clases</span>
+                                <span><i class="cal-dot green"></i> Entregas</span>
+                                <span><i class="cal-dot orange"></i> Eventos</span>
+                                <span><i class="cal-dot purple"></i> Exámenes</span>
+                                <span><i class="cal-dot pink"></i> Recordatorios</span>
+                            </div>
+                        </div>
+
+                        <aside class="calendario-side-column">
+
+                            <div class="cal-side-card">
+                                <div class="mini-cal-header">
+                                    <button type="button" class="mini-cal-nav" id="btn-mini-prev" aria-label="Mes anterior">&lt;</button>
+                                    <span id="mini-cal-mes">Mayo 2025</span>
+                                    <button type="button" class="mini-cal-nav" id="btn-mini-next" aria-label="Mes siguiente">&gt;</button>
+                                </div>
+
+                                <div class="mini-cal-weekdays">
+                                    <span>L</span>
+                                    <span>M</span>
+                                    <span>M</span>
+                                    <span>J</span>
+                                    <span>V</span>
+                                    <span>S</span>
+                                    <span>D</span>
+                                </div>
+
+                                <div class="mini-cal-grid" id="mini-cal-grid"></div>
+                            </div>
+
+                            <div class="cal-side-card">
+                                <div class="agenda-header">
+                                    <h2>Agenda del día</h2>
+                                    <span class="agenda-date-pill" id="agenda-dia-pill">Miércoles, 28 de mayo</span>
+                                </div>
+
+                                <div class="agenda-list" id="agenda-dia-lista"></div>
+                            </div>
+
+                            <div class="cal-side-card quick-legend-card">
+                                <h2>Leyenda rápida</h2>
+                                <ul class="quick-legend-list">
+                                    <li>
+                                        <span class="quick-icon" aria-hidden="true">🗓️</span>
+                                        <span>Clic en un evento para ver detalles.</span>
+                                    </li>
+                                    <li>
+                                        <span class="quick-icon" aria-hidden="true">+</span>
+                                        <span>Usa <a href="./tareas.html">"Nueva tarea"</a> para agregar actividades.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </section>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="../js/calendario.js"></script>
+</body>
+
+</html>

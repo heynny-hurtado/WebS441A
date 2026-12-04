@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentFlow — Materias</title>
+    <link rel="stylesheet" href="./CSS/styles.css">
+    <link rel="stylesheet" href="./CSS/materia-list.css">
+    <link rel="stylesheet" href="./CSS/sidebar1.css">
+</head>
+
+<body>
+    <main class="wireframe-shell">
+
+        <aside class="wireframe-sidebar" aria-label="Barra lateral">
+
+            <div class="sidebar-brand">
+                <img src="./img/logotipo.jpeg" alt="Logo de StudentFlow" class="sidebar-brand-logo">
+                <div>
+                    <strong class="sidebar-brand-title">StudentFlow</strong>
+                    <div class="sidebar-brand-subtitle">Gestor de vida académica</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link is-active">
+                    <span class="sidebar-nav-icon">📖</span>
+                    <span>Materias</span>
+                </a>
+
+                <a href="./componentes/tareas.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🗒️</span>
+                    <span>Tareas</span>
+                </a>
+
+                <a href="./componentes/calendario.html" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">🗓️</span>
+                    <span>Calendario</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⏱️</span>
+                    <span>Pomodoro</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">📊</span>
+                    <span>Estadísticas</span>
+                </a>
+
+                <a href="#" class="sidebar-nav-link">
+                    <span class="sidebar-nav-icon">⚙️</span>
+                    <span>Ajustes</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="panic-mode-row">
+                    <label for="panic-mode-toggle" class="panic-mode-label">
+                        <span class="panic-mode-icon" aria-hidden="true">⚡</span>
+                        <span>Modo Pánico</span>
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="panic-mode-toggle" aria-label="Activar Modo Pánico">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="sidebar-tip-card">
+                    <span class="sidebar-tip-icon" aria-hidden="true">💡</span>
+                    <p>Cada materia tendrá un color que la identifica en todo StudentFlow.</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <section class="wireframe-main">
+
+            <header class="wireframe-header">
+                <div class="topbar-left">
+                    <button type="button" class="topbar-menu-btn" id="btn-toggle-sidebar" aria-label="Alternar menú">
+                        ☰
+                    </button>
+                    <div class="topbar-search">
+                        <span class="topbar-search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="global-search-input" placeholder="Buscar..." aria-label="Buscar en StudentFlow">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" class="topbar-notif-btn" id="btn-notifications" aria-label="Notificaciones">
+                        🔔
+                    </button>
+                    <div class="topbar-user">
+                        <span class="topbar-user-avatar" aria-hidden="true">E</span>
+                        <span class="topbar-user-name">Estudiante</span>
+                        <span class="topbar-user-chevron" aria-hidden="true">⌄</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="wireframe-content">
+                <div id="Materias-component-slot"></div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="mvp-banner" aria-label="Funcionalidades incluidas en el MVP">
+        <span class="mvp-banner-title">Funcionalidades incluidas en el MVP</span>
+        <ul class="mvp-banner-list">
+            <li><span class="mvp-check" aria-hidden="true">✓</span> Crear materia</li>
+            <li><span class="mvp-check" aria-hidden="true">✓</span> Editar materia</li>
+            <li><span class="mvp-check" aria-hidden="true">✓</span> Eliminar materia</li>
+            <li><span class="mvp-check" aria-hidden="true">✓</span> Asignar color identificador</li>
+        </ul>
+    </footer>
+
+    <script src="./js/Materias-list.js"></script>
+    <script>
+        const materiasComponentSlot = document.getElementById("Materias-component-slot");
+
+        async function loadMateriasComponent() {
+            try {
+                const response = await fetch("./componentes/materias-list.html");
+                if (!response.ok) {
+                    throw new Error("No fue posible cargar el componente de materias.");
+                }
+                materiasComponentSlot.innerHTML = await response.text();
+                window.initMateriasModule?.();
+            } catch (error) {
+                console.error(error);
+                materiasComponentSlot.innerHTML = "<p>Error al cargar el componente de materias.</p>";
+            }
+        }
+
+        const globalSearchInput = document.getElementById("global-search-input");
+        globalSearchInput?.addEventListener("input", (event) => {
+            const localSearch = document.getElementById("buscar-materia");
+            if (localSearch) {
+                localSearch.value = event.target.value;
+                localSearch.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        });
+
+        const panicToggle = document.getElementById("panic-mode-toggle");
+        panicToggle?.addEventListener("change", () => {
+            document.body.classList.toggle("panic-mode-active", panicToggle.checked);
+        });
+
+        loadMateriasComponent();
+    </script>
+</body>
+
+</html>
